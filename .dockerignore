@@ -14,5 +14,6 @@ storage/framework/sessions
 storage/framework/views
 
 public/storage
+public/hot
 
 docker-compose.yml

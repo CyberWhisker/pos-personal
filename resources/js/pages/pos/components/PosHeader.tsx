@@ -1,6 +1,6 @@
 import { PauseCircle } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
+import CustomBadge from '@/components/custom/custom-badge';
 import { Button } from '@/components/ui/button';
 
 import { HeldOrdersSheet } from './HeldOrdersSheet';
@@ -30,9 +30,9 @@ export function PosHeader({
                     <h1 className="text-lg font-semibold tracking-tight sm:text-xl">
                         POS Terminal
                     </h1>
-                    <Badge variant="outline" className="hidden sm:inline-flex">
+                    <CustomBadge variant="outline" className="hidden sm:inline-flex">
                         Sales
-                    </Badge>
+                    </CustomBadge>
                 </div>
                 <p className="text-sm text-muted-foreground">
                     Browse products and add items to the current order.

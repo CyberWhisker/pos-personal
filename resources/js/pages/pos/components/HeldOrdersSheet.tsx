@@ -1,6 +1,6 @@
 import { PauseCircle, PlayCircle } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
+import CustomBadge from '@/components/custom/custom-badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -32,9 +32,9 @@ export function HeldOrdersSheet({
                 <Button variant="outline" size="sm">
                     <PlayCircle className="mr-2 h-4 w-4" />
                     Held orders
-                    <Badge variant="secondary" className="ml-2">
+                    <CustomBadge variant="secondary" className="ml-2">
                         {orders.length}
-                    </Badge>
+                    </CustomBadge>
                 </Button>
             </SheetTrigger>
             <SheetContent className="flex w-full flex-col sm:max-w-md">

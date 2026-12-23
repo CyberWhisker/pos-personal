@@ -1,6 +1,6 @@
 import { Image as ImageIcon, PackageSearch, Search, X } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
+import CustomBadge from '@/components/custom/custom-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -154,12 +154,12 @@ export function ProductCatalog({
                                         ) : (
                                             <ImageIcon className="h-7 w-7 text-muted-foreground/50" />
                                         )}
-                                        <Badge
+                                        <CustomBadge
                                             variant={
                                                 outOfStock
                                                     ? 'destructive'
                                                     : lowStock
-                                                      ? 'outline'
+                                                      ? 'warning'
                                                       : 'secondary'
                                             }
                                             className="absolute top-1.5 right-1.5 border bg-background/90 px-1.5 py-0 text-[9px] shadow-sm backdrop-blur"
@@ -167,11 +167,11 @@ export function ProductCatalog({
                                             {outOfStock
                                                 ? 'Out'
                                                 : `${product.stock} left`}
-                                        </Badge>
+                                        </CustomBadge>
                                         {quantityInCart > 0 && (
-                                            <Badge className="absolute top-1.5 left-1.5 px-1.5 py-0 text-[9px]">
+                                            <CustomBadge className="absolute top-1.5 left-1.5 px-1.5 py-0 text-[9px]">
                                                 {quantityInCart} in order
-                                            </Badge>
+                                            </CustomBadge>
                                         )}
                                     </div>
                                     <div className="flex min-w-0 flex-1 flex-col p-2.5">

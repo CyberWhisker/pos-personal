@@ -1,8 +1,8 @@
 import CustomCard from "@/components/custom/custom-card";
 import { CustomDataTable } from "@/components/custom/data-table/custom-data-table";
 import { type DataTableFeatures } from "@/components/custom/data-table/custom-data-table-features";
+import CustomBadge from "@/components/custom/custom-badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Head } from "@inertiajs/react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -47,25 +47,25 @@ const columns = columnHelper.columns([
         header: "Email status",
         cell: ({ row }) =>
             row.original.email_verified_at ? (
-                <Badge>Verified</Badge>
+                <CustomBadge variant="success">Verified</CustomBadge>
             ) : (
-                <Badge variant="outline">Unverified</Badge>
+                <CustomBadge variant="outline">Unverified</CustomBadge>
             ),
     }),
     columnHelper.accessor("status", {
         header: "Approval",
         cell: ({ row }) => {
             const variant = {
-                approved: "default",
-                pending: "secondary",
+                approved: "success",
+                pending: "warning",
                 rejected: "destructive",
             } as const;
 
             return (
-                <Badge variant={variant[row.original.status]}>
+                <CustomBadge variant={variant[row.original.status]}>
                     {row.original.status.charAt(0).toUpperCase() +
                         row.original.status.slice(1)}
-                </Badge>
+                </CustomBadge>
             );
         },
     }),

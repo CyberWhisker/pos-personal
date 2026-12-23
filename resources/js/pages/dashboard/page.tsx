@@ -22,7 +22,7 @@ import {
     ChartTooltipContent,
     type ChartConfig,
 } from "@/components/ui/chart";
-import { Badge } from "@/components/ui/badge";
+import CustomBadge from "@/components/custom/custom-badge";
 import {
     Card,
     CardContent,
@@ -326,9 +326,13 @@ function StockAlertsCard({
                         <PackageX className="size-4 text-muted-foreground" />
                         Out of stock
                     </span>
-                    <Badge variant={outOfStockCount > 0 ? "destructive" : "secondary"}>
+                    <CustomBadge
+                        variant={
+                            outOfStockCount > 0 ? "destructive" : "secondary"
+                        }
+                    >
                         {outOfStockCount}
-                    </Badge>
+                    </CustomBadge>
                 </div>
                 {products.length === 0 ? (
                     <p className="py-4 text-center text-sm text-muted-foreground">
@@ -344,15 +348,15 @@ function StockAlertsCard({
                                 <span className="truncate font-medium">
                                     {product.name}
                                 </span>
-                                <Badge
+                                <CustomBadge
                                     variant={
                                         product.stockQty === 0
                                             ? "destructive"
-                                            : "outline"
+                                            : "warning"
                                     }
                                 >
                                     {product.stockQty} left
-                                </Badge>
+                                </CustomBadge>
                             </div>
                         ))}
                     </div>

@@ -1,7 +1,7 @@
 import CustomCard from "@/components/custom/custom-card";
 import { CustomDataTable } from "@/components/custom/data-table/custom-data-table";
 import { type DataTableFeatures } from "@/components/custom/data-table/custom-data-table-features";
-import { Badge } from "@/components/ui/badge";
+import CustomBadge from "@/components/custom/custom-badge";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Head } from "@inertiajs/react";
 import { createColumnHelper } from "@tanstack/react-table";
@@ -24,9 +24,9 @@ const columns = columnHelper.columns([
         header: "Status",
         cell: ({ row }) =>
             row.original.is_active ? (
-                <Badge>Active</Badge>
+                <CustomBadge variant="success">Active</CustomBadge>
             ) : (
-                <Badge variant="outline">Inactive</Badge>
+                <CustomBadge variant="outline">Inactive</CustomBadge>
             ),
     }),
     columnHelper.accessor("created_at", {

@@ -191,7 +191,7 @@ export function CustomDataTable<TData extends RowData>({
 
                 <div className="overflow-x-auto">
 
-                    <Table className="table-fixed">
+                    <Table>
 
                         {/* HEADER */}
                         <TableHeader className="bg-muted/40">

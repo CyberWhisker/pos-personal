@@ -3,7 +3,7 @@ import { Head, useForm } from '@inertiajs/react';
 import { ShoppingBag } from 'lucide-react';
 
 import PosController from '@/actions/App/Http/Controllers/PosController';
-import { Badge } from '@/components/ui/badge';
+import CustomBadge from '@/components/custom/custom-badge';
 import { Button } from '@/components/ui/button';
 import {
     Sheet,
@@ -267,9 +267,9 @@ export default function PosIndex({
                                 <span className="flex items-center gap-2">
                                     <ShoppingBag className="h-4 w-4" />
                                     View order
-                                    <Badge variant="secondary">
+                                    <CustomBadge variant="secondary">
                                         {itemCount}
-                                    </Badge>
+                                    </CustomBadge>
                                 </span>
                                 <span className="tabular-nums">
                                     {formatCurrency(total)}

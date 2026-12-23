@@ -2,9 +2,11 @@ import { Head } from "@inertiajs/react";
 import { ArrowDown, ArrowUp, History } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 import CustomCard from "@/components/custom/custom-card";
+import CustomBadge, {
+    type CustomBadgeVariant,
+} from "@/components/custom/custom-badge";
 import { CustomDataTable } from "@/components/custom/data-table/custom-data-table";
 import { type DataTableFeatures } from "@/components/custom/data-table/custom-data-table-features";
-import { Badge } from "@/components/ui/badge";
 import stockMovements from "@/routes/stock-movements";
 
 type MovementRecord = {
@@ -24,15 +26,15 @@ const columnHelper =
 
 function getMovementBadge(movementType: string): {
     label: string;
-    variant: "default" | "secondary" | "destructive" | "outline";
+    variant: CustomBadgeVariant;
 } {
     switch (movementType) {
         case "sale":
             return { label: "Sale", variant: "secondary" };
         case "restock":
-            return { label: "Restock", variant: "default" };
+            return { label: "Restock", variant: "success" };
         case "adjustment":
-            return { label: "Adjustment", variant: "outline" };
+            return { label: "Adjustment", variant: "warning" };
         default:
             return { label: movementType, variant: "outline" };
     }
@@ -71,7 +73,9 @@ const columns = columnHelper.columns([
         cell: ({ row }) => {
             const badge = getMovementBadge(row.original.movementType);
 
-            return <Badge variant={badge.variant}>{badge.label}</Badge>;
+            return (
+                <CustomBadge variant={badge.variant}>{badge.label}</CustomBadge>
+            );
         },
     }),
     columnHelper.accessor(

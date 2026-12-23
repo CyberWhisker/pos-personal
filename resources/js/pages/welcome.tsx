@@ -11,7 +11,7 @@ import {
     Smartphone,
     Zap,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import CustomBadge from "@/components/custom/custom-badge";
 import { Button } from "@/components/ui/button";
 import {
     Card,
@@ -81,13 +81,13 @@ export default function Welcome() {
                     id="home"
                     className="flex flex-col items-center py-10 text-center sm:py-16"
                 >
-                    <Badge
+                    <CustomBadge
                         variant="secondary"
                         className="mb-4 gap-1.5 px-3 py-1"
                     >
                         <Zap className="h-3.5 w-3.5" />
                         Sari-Sari Point of Sale
-                    </Badge>
+                    </CustomBadge>
 
                     <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
                         Run your sari-sari store faster with a simple, reliable

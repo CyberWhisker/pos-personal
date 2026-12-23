@@ -1,6 +1,6 @@
 import { Minus, Plus, Receipt, ShoppingBag, Trash2 } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
+import CustomBadge from '@/components/custom/custom-badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -38,7 +38,7 @@ export function OrderCart({
                 <div className="flex items-center gap-2">
                     <ShoppingBag className="h-4 w-4 text-muted-foreground" />
                     <h2 className="font-semibold">Current order</h2>
-                    <Badge variant="secondary">{itemCount}</Badge>
+                    <CustomBadge variant="secondary">{itemCount}</CustomBadge>
                 </div>
                 {cart.length > 0 && (
                     <Button

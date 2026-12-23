@@ -17,6 +17,7 @@ services:
       APP_ENV: production
       APP_DEBUG: false
       DB_HOST: mysql
+      DB_PORT: "3306"
       REVERB_HOST: reverb
     command: >
       sh -c "php artisan optimize && php-fpm"
@@ -37,6 +38,7 @@ services:
       APP_ENV: production
       APP_DEBUG: false
       DB_HOST: mysql
+      DB_PORT: "3306"
     restart: unless-stopped
 
   reverb:
